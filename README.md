@@ -4,5 +4,5 @@ This repository contains both the backend and frontend of the Isle of Man TT Mar
 
 ## Project Structure
 
-- `Backend/` — Flask backend API server
-- `Frontend/` — Angular frontend application
+- `Backend/` — Flask API backend
+- `Frontend/` — Angular frontend
