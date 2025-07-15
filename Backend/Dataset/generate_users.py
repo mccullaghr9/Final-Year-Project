@@ -62,9 +62,9 @@ for _ in range(600):
         "date_of_birth": dob.isoformat(),
         "mobile": generate_uk_mobile(),
         "emergency_contact": {
-            "first_name": fake.first_name(),
-            "last_name": surname,
-            "phone": generate_uk_mobile() 
+            "emergency_forename": fake.first_name(),
+            "emergency_surname": surname,
+            "emergency_mobile": generate_uk_mobile() 
         }
     }
 
@@ -74,9 +74,8 @@ for _ in range(600):
     # Add parental consent for users between 16 and 18
     if age < 18:
         user["parental_consent"] = {
-            "first_name": fake.first_name(),
-            "last_name": surname,
-            "consent_given": True
+            "parent_forename": fake.first_name(),
+            "parent_surname": surname
         }
 
     # Adds user to the array

@@ -5,6 +5,7 @@ import bcrypt
 import json
 
 
+# Database variables
 client = MongoClient("mongodb://127.0.0.1:27017")
 db = client.marshalPortal
 users = db.users

@@ -3,6 +3,7 @@ from faker import Faker
 import json
 import random
 
+
 # Start values for generating users
 bookings = []
 fake = Faker('en_GB')
