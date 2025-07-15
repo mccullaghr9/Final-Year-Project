@@ -2,7 +2,6 @@ from bson import ObjectId
 from flask import Blueprint, jsonify, make_response, request
 from decorators import  admin_required, logged_in_required, user_match_required
 import bcrypt
-import jwt
 import globals
 
 
