@@ -13,7 +13,7 @@ users_bp = Blueprint("users_bp", __name__)
 users = globals.db.users
 
 
-# Allows an admin user to delete a user based on the user ID provided
+# Allows an admin user to delete a user based on the user_id provided
 @users_bp.route("/marshalportal/users/<string:user_id>", methods=["DELETE"])
 @logged_in_required
 @admin_required
@@ -32,7 +32,7 @@ def delete_user(user_id):
         return make_response(jsonify({"error":"Invalid user ID!"}), 404)   
 
 
-# Provides details of a specific user provided the user logged in is an admin
+# Allows user logged in to edit their own details
 @users_bp.route("/marshalportal/users/<string:user_id>", methods=["PUT"])
 @logged_in_required
 @user_match_required
@@ -57,28 +57,34 @@ def edit_user(user_id):
 
     # Check if allowed field is in the submitted form
     for field in allowed_fields:
-        if field in request.form:
-            # Handle password hashing and add to updated data
-            if field == "password":
-                password = request.form[field]
-                update_data["password"] = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+       # Skip updating if the field value is empty or contains only whitespace
+        value = request.form.get(field)
+        if value is None or value.strip() == "":
+            continue
 
-            # Handle emergency contact fields and add to updated data
-            elif field.startswith("emergency_"):
-                # Use dot notation to update nested emergency_contact fields
-                dot_field = "emergency_contact." + field
-                update_data[dot_field] = request.form[field]
+        # Handle password hashing and add to updated data
+        if field == "password":
+            password = request.form[field]
+            update_data["password"] = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
 
-            # All other fields are added to updated data
-            else:
-                update_data[field] = request.form[field]
+        # Handle emergency contact fields and add to updated data
+        elif field.startswith("emergency_"):
+            # Use dot notation to update nested emergency_contact fields
+            dot_field = "emergency_contact." + field
+            update_data[dot_field] = request.form[field]
+
+        # All other fields are added to updated data
+        else:
+            update_data[field] = request.form[field]
 
     # Checks that a field has been edited
     if not update_data:
         return make_response(jsonify({"error": "No edits provided!"}), 400)
     
-    # Attempts to update the user
+    # Update the user
     users.update_one({"_id": ObjectId(user_id)}, {"$set": update_data})
+
+    # Return updated user URL
     edited_user_link = "http://localhost:4999/marshalportal/users/" + user_id
     return make_response(jsonify({"url":edited_user_link}), 201)
 
@@ -118,7 +124,7 @@ def show_all_users():
     return make_response(jsonify(response), 200)
 
 
-# Provides details of a specific user provided the user logged in is an admin
+# Provides details of logged in user
 @users_bp.route("/marshalportal/users/<string:user_id>", methods=["GET"])
 @logged_in_required
 @user_match_required

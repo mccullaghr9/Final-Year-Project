@@ -150,6 +150,7 @@ def register():
                 "parent_surname": parent_surname
             }
 
+
     # Register new user 
     new_user_id = users.insert_one(new_user).inserted_id
     new_user_link = "http://localhost:4999/marshalportal/users/" + str(new_user_id) 

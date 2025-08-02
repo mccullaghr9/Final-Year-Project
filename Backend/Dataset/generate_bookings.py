@@ -18,7 +18,7 @@ REFERENCE_DATE = date(2025, 8, 17)
 NUM_BOOKINGS = 2000
 MAX_USER_ID = 600
 MAX_SESSION_ID = 20
-MAX_POST_ID = 268
+MAX_POST_ID = 267
 
 
 # Method to generate a booking date within 3 months prior to the event

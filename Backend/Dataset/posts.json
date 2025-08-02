@@ -1855,16 +1855,16 @@
         "required_volunteers": 2
     },
     {
-        "id": 267,
+        "id": 266,
         "name": "Glencrutchery Road",
-        "post_sequence": 257,
+        "post_sequence": 266,
         "sector_id": 12,
         "required_volunteers": 3
     },
     {
-        "id": 268,
+        "id": 267,
         "name": "Duke's Avenue",
-        "post_sequence": 268,
+        "post_sequence": 267,
         "sector_id": 12,
         "required_volunteers": 3
     }
