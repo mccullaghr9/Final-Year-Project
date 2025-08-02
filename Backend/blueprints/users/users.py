@@ -11,6 +11,7 @@ users_bp = Blueprint("users_bp", __name__)
 
 # Database variable
 users = globals.db.users
+bookings = globals.db.bookings
 
 
 # Allows an admin user to delete a user based on the user_id provided
@@ -27,6 +28,8 @@ def delete_user(user_id):
 
     # Checks if a user was deleted
     if result.deleted_count == 1:
+        # Cascade delete all bookings for this user
+        bookings.delete_many({"user_id": ObjectId(user_id)})
         return make_response(jsonify({}), 204)
     else:
         return make_response(jsonify({"error":"Invalid user ID!"}), 404)   

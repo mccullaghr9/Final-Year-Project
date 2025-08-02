@@ -11,6 +11,7 @@ sessions_bp = Blueprint("sessions_bp", __name__)
 
 # Database variable
 sessions = globals.db.sessions
+bookings = globals.db.bookings
 
 
 # Allows an admin to create a new session
@@ -93,6 +94,8 @@ def delete_session(session_id):
 
     # Check if a session was deleted
     if result.deleted_count == 1:
+        # Delete all bookings related to this session
+        bookings.delete_many({"session_id": ObjectId(session_id)})
         return make_response(jsonify({}), 204)
     else:
         return make_response(jsonify({"error": "Invalid session ID!"}), 404)
