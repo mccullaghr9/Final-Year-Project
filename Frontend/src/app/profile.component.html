@@ -1,0 +1,88 @@
+<div class="container profile-container" *ngIf="user" style="margin-top: 70px;">
+    <div class="row mb-4">
+        <div class="col-sm-12">
+            <h2>Edit Profile</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-7">
+            <form (ngSubmit)="onSubmit()">
+
+                <!-- Shared Required Fields -->
+                <div class="form-group">
+                    <label for="forename">Forename:</label>
+                    <input type="text" id="forename" class="form-control" [(ngModel)]="user.forename" name="forename" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="surname">Surname:</label>
+                    <input type="text" id="surname" class="form-control" [(ngModel)]="user.surname" name="surname" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" class="form-control" [(ngModel)]="user.email" name="email" required>
+                </div>
+
+                <!-- Mobile and DOB shown only if not admin -->
+                <ng-container *ngIf="!user.admin">
+                    <div class="form-group">
+                        <label for="mobile">Mobile:</label>
+                        <input type="text" id="mobile" class="form-control" [(ngModel)]="user.mobile" name="mobile">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth:</label>
+                        <p>{{ user.date_of_birth }}</p>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div *ngIf="user.emergency_contact">
+                        <h5>Emergency Contact</h5>
+                        <div class="form-group">
+                            <label for="emergency_forename">Forename:</label>
+                            <input type="text" id="emergency_forename" class="form-control" [(ngModel)]="user.emergency_contact.emergency_forename" name="emergency_forename">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergency_surname">Surname:</label>
+                            <input type="text" id="emergency_surname" class="form-control" [(ngModel)]="user.emergency_contact.emergency_surname" name="emergency_surname">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergency_mobile">Mobile:</label>
+                            <input type="text" id="emergency_mobile" class="form-control" [(ngModel)]="user.emergency_contact.emergency_mobile" name="emergency_mobile">
+                        </div>
+                    </div>
+
+                    <!-- Parental Info (Read-only if under 18) -->
+                    <div *ngIf="isUserUnder18(user.date_of_birth)">
+                        <h5>Parental Contact</h5>
+                        <p><strong>Name:</strong> {{ user.parent_forename }} {{ user.parent_surname }}</p>
+                        <p><strong>Mobile:</strong> {{ user.parent_mobile }}</p>
+                    </div>
+                </ng-container>
+
+                <!-- Password Update -->
+                <div class="form-group">
+                    <label for="password">New Password:</label>
+                    <input type="password" id="password" class="form-control" [(ngModel)]="password" name="password">
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary mt-3" 
+                        [disabled]="!hasChanges()">
+                    Save Changes
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-sm-12">
+            <p><strong>Admin:</strong> {{ user.admin ? 'Yes' : 'No' }}</p>
+        </div>
+    </div>
+</div>

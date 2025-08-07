@@ -89,6 +89,18 @@ def show_post_context(post_id):
     # Return contextual values
     return make_response(jsonify({"context": post_names}), 200)
 
+# Provides a list of all posts
+@posts_bp.route("/marshalportal/posts", methods=["GET"])
+@logged_in_required
+def show_posts():
+    # Attempt to find posts
+    posts_list = []
+    for post in posts.find():
+        post["_id"] = str(post["_id"])
+        post["sector_id"] = str(post["sector_id"])
+        posts_list.append(post)
+    
+    return make_response(jsonify({"posts": posts_list}), 200)
 
 # Provides a list of all posts for a specific sector
 @posts_bp.route("/marshalportal/sectors/<string:sector_id>/posts", methods=["GET"])

@@ -191,7 +191,7 @@ def show_all_sessions():
 # Provides details of a single session
 @sessions_bp.route("/marshalportal/sessions/<string:session_id>", methods=["GET"])
 @logged_in_required
-def show_one_sector(session_id):
+def show_one_session(session_id):
     # Check that the provided session_id is valid
     if not globals.is_valid_objectid(session_id):
         return make_response(jsonify({"error":"Invalid Session ID format!"}), 404)

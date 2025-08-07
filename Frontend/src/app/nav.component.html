@@ -1,0 +1,39 @@
+<div class="navbar navbar-expand-sm bg-primary navbar-dark fixed-top">
+    <span class="navbar-brand">
+        Isle of Man Marshal Portal
+    </span>
+    <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+            <a class="nav-link" [routerLink]="['/']">Home</a>
+        </li>
+        <li *ngIf="isLoggedIn && !isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/sessions']">Sessions</a>
+        </li>
+        <li *ngIf="isLoggedIn && !isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/bookings']">My Bookings</a>
+        </li>
+        <li *ngIf="isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/covarage']">Coverage</a>
+        </li>
+        <li *ngIf="isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/admin/bookings']">Bookings</a>
+        </li>
+        <li *ngIf="isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/admin/sessions']">Sessions</a>
+        </li>
+        <li *ngIf="isAdmin" class="nav-item">
+            <a class="nav-link" [routerLink]="['/users']">Users</a>
+        </li>
+    </ul>
+    <ul class="navbar-nav" style="margin-left: auto;">
+        <li *ngIf="!isLoggedIn" class="nav-item">
+            <a class="nav-link" [routerLink]="['/login']">Login</a>
+        </li>
+        <li *ngIf="isLoggedIn" class="nav-item">
+            <a class="nav-link" [routerLink]="['/profile']">Profile</a>
+        </li>
+        <li *ngIf="isLoggedIn" class="nav-item">
+            <button class="nav-link btn btn-link" (click)="logout()">Logout</button>
+        </li>
+    </ul>
+</div>

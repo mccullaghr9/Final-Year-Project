@@ -1,0 +1,40 @@
+<div class="container" style="margin-top: 70px;">
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-sm-12">
+            <div class="display-1">
+                Login
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-7">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="email">Email: </label>
+                    <input type="text" name="email" id="email" placeholder="Enter email..."
+                        class="form-control" formControlName="email"
+                        [ngClass]="{ 'error': isInvalid('email') }"/>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password: </label>
+                    <input type="password" name="password" id="password" placeholder="Enter password.."
+                        class="form-control" formControlName="password"
+                        [ngClass]="{ 'error': isInvalid('password') }"/>
+                </div>
+                <button *ngIf="!isIncomplete()"
+                    class="btn btn-primary"
+                    type="submit"
+                    style="margin-top: 20px;">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-sm-12">
+            <p class="register-link">
+                Don't have an account? <a routerLink="/register">Register here</a>
+            </p>
+        </div>
+    </div>
+</div>

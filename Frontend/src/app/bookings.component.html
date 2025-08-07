@@ -1,0 +1,57 @@
+<div class="container mt-5">
+    <h2>My Bookings</h2>
+
+    <table class="table table-striped" *ngIf="bookings_list.length > 0">
+        <thead class="thead-dark">
+            <tr>
+                <th>Post</th>
+                <th>Session Date</th>
+                <th>Session Start Time</th>
+                <th>Session End Time</th>
+                <th>Status</th>
+                <th>Booking Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let booking of bookings_list">
+                <ng-container *ngIf="edit_id === booking._id; else displayPostName">
+                    <select [(ngModel)]="booking.post_id" class="form-control">
+                        <option *ngFor="let post of posts_list" [value]="post._id">
+                            {{ post.name }}
+                        </option>
+                    </select>
+                </ng-container>
+                <ng-template #displayPostName>
+                    {{ booking.post_name }}
+                </ng-template>
+                <td>{{ booking.session_date | date:'mediumDate' }}</td>
+                <td>{{ booking.start_time | date: 'shortTime' }}</td>
+                <td>{{ booking.end_time | date: 'shortTime' }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.booking_date | date:'medium' }}</td>
+                <td class="d-flex flex-wrap">
+                    <button *ngIf="booking.status !== 'checked-in'" class="btn btn-primary btn-sm me-2 mb-1"
+                            (click)="checkIn(booking)">
+                        Check-In
+                    </button>
+                    <button *ngIf="edit_id !== booking._id" class="btn btn-primary btn-sm me-2 mb-1"
+                            (click)="enterEditMode(booking)">
+                        Edit
+                    </button>
+                    <button *ngIf="edit_id === booking._id" class="btn btn-success btn-sm me-2 mb-1"
+                            (click)="editBooking(booking._id)">
+                        Save
+                    </button>
+                    <button *ngIf="edit_id === booking._id" class="btn btn-secondary btn-sm me-2 mb-1"
+                            (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                    <button class="btn btn-danger btn-sm me-2 mb-1" (click)="deleteBooking(booking._id)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

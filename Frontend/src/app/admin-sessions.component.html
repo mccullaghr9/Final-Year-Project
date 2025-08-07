@@ -1,0 +1,91 @@
+<div class="container mt-5">
+    <h2>Manage Sessions</h2>
+
+    <h4>
+        Add Session
+    </h4>
+
+    <!-- Add Session Form -->
+    <form (ngSubmit)="addSession()">
+        <div class="form-group">
+            <label>Type</label>
+            <select class="form-control" [(ngModel)]="new_session.type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="Qualifying">Qualifying</option>
+                <option value="Race">Race</option>
+                <option value="Contingency">Contingency</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" [(ngModel)]="new_session.date" name="date" required />
+        </div>
+
+        <div class="form-group">
+            <label>Start Time (HH:MM)</label>
+            <input type="time" class="form-control" [(ngModel)]="new_session.start_time" name="start_time" required />
+        </div>
+
+        <div class="form-group">
+            <label>End Time (HH:MM)</label>
+            <input type="time" class="form-control" [(ngModel)]="new_session.end_time" name="end_time" required />
+        </div>
+
+        <button type="submit" class="btn btn-success mt-2">Add Session</button>
+    </form>
+
+    <hr />
+
+    <h4>
+        All Sessions
+    </h4>
+
+    <!-- Session List -->
+    <table class="table table-bordered mt-4">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let session of session_list">
+                <td>{{ session.type }}</td>
+                <td>{{ session.start_time | date:'mediumDate' }}</td>
+                <td *ngIf="edit_id !== session._id">
+                    {{ session.start_time | date:'shortTime' }}
+                </td>
+                <td *ngIf="edit_id === session._id">
+                    <input type="time" class="form-control" [(ngModel)]="edit_session.start_time" />
+                </td>
+                <td *ngIf="edit_id !== session._id">
+                    {{ session.end_time | date:'shortTime' }}
+                </td>
+                <td *ngIf="edit_id === session._id">
+                    <input type="time" class="form-control" [(ngModel)]="edit_session.end_time" />
+                </td>
+                <td class="d-flex flex-wrap">
+                    <button *ngIf="edit_id !== session._id" class="btn btn-primary btn-sm me-2 mb-1"
+                            (click)="enterEditMode(session)">
+                        Edit
+                    </button>
+                    <button *ngIf="edit_id === session._id" class="btn btn-success btn-sm me-2 mb-1"
+                            (click)="editSession(session._id)">
+                        Save
+                    </button>
+                    <button *ngIf="edit_id === session._id" class="btn btn-secondary btn-sm me-2 mb-1"
+                            (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                    <button class="btn btn-danger btn-sm me-2 mb-1" (click)="deleteSession(session._id)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
