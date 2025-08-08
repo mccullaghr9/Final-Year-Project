@@ -15,7 +15,7 @@ REFERENCE_DATE = date(2025, 8, 17)
 
 
 # Constants
-NUM_BOOKINGS = 2000
+NUM_BOOKINGS = 4000
 MAX_USER_ID = 600
 MAX_SESSION_ID = 20
 MAX_POST_ID = 267
@@ -31,7 +31,7 @@ def random_booking_date():
 used_pairs = set()
 
 
-# Generate 2000 bookings
+# Generate 4000 bookings
 while len(bookings) < NUM_BOOKINGS:
     # Increment the ID
     id = id + 1
@@ -47,12 +47,15 @@ while len(bookings) < NUM_BOOKINGS:
     # Adds new pair of IDs to set
     used_pairs.add((user_id, session_id))
 
+    # Randomly choose status (90% booked, 10% checked-in)
+    status = "checked-in" if random.random() < 0.1 else "booked"
+
     booking = {
         "id": id,
         "user_id": user_id,
         "session_id": session_id,
         "post_id": random.randint(1, MAX_POST_ID),
-        "status": "booked",
+        "status": status,
         "booking_date": random_booking_date().isoformat()
     }
 

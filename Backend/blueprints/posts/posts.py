@@ -33,7 +33,7 @@ def show_one_post(post_id):
 
 # Provides context for marshal post
 @posts_bp.route("/marshalportal/posts/<string:post_id>/context", methods=["GET"])
-@logged_in_required
+#@logged_in_required
 def show_post_context(post_id):
     # Maximum sequence value around circuit
     MAX_SEQUENCE = 267

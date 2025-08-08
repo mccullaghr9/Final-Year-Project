@@ -293,7 +293,7 @@ export class WebService {
         });
 
         return this.http.get<any>(
-            this.baseUrl + '/coverage/checkedin'+ session_id, { headers }
+            this.baseUrl + '/coverage/checkedin/'+ session_id, { headers }
         );
     }
 
@@ -324,17 +324,12 @@ export class WebService {
 
     /**
      * Retrieve context of a post
-     * @param token The JWT token for authentication
      * @param post_id The post_id to fetch
      * @returns An Observable for the post context
      */
-    getPostContext(post_id: any, token: any) {
-        const headers = new HttpHeaders({
-            'x-access-token': token
-        });
-
+    getPostContext(post_id: any) {
         return this.http.get<any>(
-            this.baseUrl + '/posts/'+ post_id + '/context', { headers }
+            this.baseUrl + '/posts/'+ post_id + '/context'
         );
     }
 

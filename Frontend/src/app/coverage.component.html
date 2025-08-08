@@ -1,0 +1,92 @@
+<div class="container mt-5" *ngIf="sessions_list.length > 0; else noSessions">
+    <div class="card">
+        <div class="card-header">
+            <h5>{{ currentSession.start_time | date: 'fullDate' }}</h5>
+        </div>
+
+        <div class="card-body">
+             <p class="card-text">
+                <strong>Start Time:</strong> {{ currentSession.start_time | date: 'shortTime' }} <br>
+                <strong>End Time:</strong> {{ currentSession.end_time | date: 'shortTime' }}
+            </p>
+            <div class="text-center mt-3">
+                <img src="SectorMap.webp" 
+                    class="img-fluid mt-3"
+                    style="max-height: 300px; border-radius: 5px;">
+            </div>
+            
+            <div class="coverage-key">
+                <h5>Coverage Key</h5>
+                <div class="key-item full">
+                    <span class="color-box"></span>
+                        Fully Covered
+                </div>
+                <div class="key-item partial">
+                    <span class="color-box"></span>
+                        Partially Covered
+                </div>
+                <div class="key-item none">
+                    <span class="color-box"></span>
+                        No Coverage
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="coverageTypeSelect" class="form-label">Select Coverage Type:</label>
+                <select id="coverageTypeSelect" class="form-select" [(ngModel)]="coverage_type" (change)="onCoverageTypeChange()">
+                    <option value="booking">Booking Coverage</option>
+                    <option value="checkedin">Checked-in Coverage</option>
+                </select>
+            </div>
+
+            <h5>Sectors</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <button 
+                        *ngFor="let sector of sectors_list" 
+                        class="btn"
+                        [ngClass]="{
+                                'btn-primary': sector._id === selected_sector_id,
+                                'border-success': getSectorCoverage(sector._id) === 'full',
+                                'border-warning': getSectorCoverage(sector._id) === 'partial',
+                                'border-danger': getSectorCoverage(sector._id) === 'none'
+                            }"
+                        (click)="getPosts(sector._id)"
+                        [attr.title]="getSectorCoverageTooltip(sector._id)">
+                    {{ sector.name }}
+                </button>
+            </div>
+            
+            <div *ngIf="posts_list.length > 0" class="mt-4">
+                <h5>Posts</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <button 
+                            *ngFor="let post of posts_list" 
+                            class="btn"
+                            [ngClass]="{
+                                'btn-primary': post._id === selected_post_id,
+                                'border-success': getPostCoverage(post._id) === 'full',
+                                'border-warning': getPostCoverage(post._id) === 'partial',
+                                'border-danger': getPostCoverage(post._id) === 'none'
+                            }"
+                            [attr.title]="getPostCoverageTooltip(post._id)">
+                        {{ post.name }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <button class="btn btn-secondary" (click)="prevSession()" [disabled]="current_session_index === 0">Previous</button>
+        <span>Session {{ current_session_index + 1 }} of {{ sessions_list.length }}</span>
+        <button class="btn btn-secondary" (click)="nextSession()" [disabled]="current_session_index === sessions_list.length - 1">Next</button>
+    </div>
+</div>
+
+<ng-container *ngIf="sectors_list.length === 0">
+    {{ getSectors() }}
+</ng-container>
+
+<ng-template #noSessions>
+    <div class="alert alert-info">No sessions available.</div>
+</ng-template>

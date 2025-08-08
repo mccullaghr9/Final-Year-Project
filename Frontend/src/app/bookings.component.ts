@@ -120,6 +120,10 @@ export class BookingsComponent {
         this.edit_id = booking._id;
     }
 
+    /**
+     * Edits booking
+     * @param booking_id The booking_id of the booking to be edited
+     */
     editBooking(booking_id: string) {
         const booking = this.bookings_list.find(b => b._id === booking_id);
         if (!booking || !this.token) return;

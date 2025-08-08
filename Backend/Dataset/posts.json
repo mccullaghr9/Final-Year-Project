@@ -1835,21 +1835,21 @@
     },
     {
         "id": 263,
-        "name": "Governor's FLag",
+        "name": "Governor's Flag",
         "post_sequence": 263,
         "sector_id": 12,
         "required_volunteers": 1
     },
     {
         "id": 264,
-        "name": "Govenor's Dip",
+        "name": "Governor's Dip",
         "post_sequence": 264,
         "sector_id": 12,
         "required_volunteers": 3
     },
     {
         "id": 265,
-        "name": "Govenor's Exit",
+        "name": "Governor's Exit",
         "post_sequence": 265,
         "sector_id": 12,
         "required_volunteers": 2

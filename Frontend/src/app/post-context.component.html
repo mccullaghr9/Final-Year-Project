@@ -1,0 +1,27 @@
+<div class="container mt-5" *ngIf="context.length === 4">
+    <h3>Post Context:</h3>
+
+    <h5>These are the posts to pay attention to! </h5>
+    <h5>Make sure you get your flags right!</h5>
+
+    <div class="card my-3">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+                <strong>2 Posts Before:</strong> {{ context[0] }}
+            </li>
+            <li class="list-group-item">
+                <strong>Previous Post:</strong> {{ context[1] }}
+            </li>
+            <li class="list-group-item bg-light">
+                <strong>Current Post:</strong> {{ context[2] }}
+            </li>
+            <li class="list-group-item">
+                <strong>Next Post:</strong> {{ context[3] }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div *ngIf="context.length !== 4" class="alert alert-info">
+    Loading post context...
+</div>

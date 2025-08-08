@@ -1,0 +1,30 @@
+.coverage-key {
+  margin-top: 20px;
+}
+
+.key-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.color-box {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border: 1px solid #999;
+  border-radius: 3px;
+}
+
+.key-item.full .color-box {
+  background-color: #198754;
+}
+
+.key-item.partial .color-box {
+  background-color: #ffc107;
+}
+
+.key-item.none .color-box {
+  background-color: #dc3545;
+}

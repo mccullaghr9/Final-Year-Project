@@ -6,7 +6,7 @@ import { WebService } from './web.service';
 /**
  * The admin bookings component for the application
  * 
- * This is the code for the admin bookings seen on the web app
+ * This is the code for the admin bookings screen seen on the web app
  * 
  * The dependencies specified for the component are:
  * - CommonModule
@@ -82,6 +82,10 @@ export class AdminBookingsComponent {
         });
     }
 
+    /**
+     * Gets session and post details for the booking
+     * @param booking The booking to get details about
+     */
     getDetails(booking: any) {
         this.webService.getSession(booking.session_id, this.token).subscribe({
             next: (session) => {
@@ -103,6 +107,10 @@ export class AdminBookingsComponent {
         });
     }
 
+    /**
+     * Sets the page number and gets details for bookings on the page
+     * @param page The page number to show bookings for
+     */
     setPage(page: number) {
         this.page = page;
         const start = (page - 1) * this.page_size;
@@ -113,10 +121,16 @@ export class AdminBookingsComponent {
         }
     }
 
+    /**
+     * Sets the page number to the previous page
+     */
     prevPage() {
         if (this.page > 1) this.setPage(this.page - 1);
     }
 
+    /**
+     * Sets the page number to the next page
+     */
     nextPage() {
         if (this.page < this.total_pages) this.setPage(this.page + 1);
     }
