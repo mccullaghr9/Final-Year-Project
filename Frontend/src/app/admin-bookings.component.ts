@@ -6,7 +6,9 @@ import { WebService } from './web.service';
 /**
  * The admin bookings component for the application
  * 
- * This is the code for the admin bookings screen seen on the web app
+ * This is the code for the admin bookings screen,
+ * which shows details of all bookings made in a paginated table,
+ * seen on the web app
  * 
  * The dependencies specified for the component are:
  * - CommonModule
@@ -28,6 +30,16 @@ export class AdminBookingsComponent {
     bookings_list: any[] = [];
 
     /** 
+     * The current page number of the pagination of booking
+     */
+    page: number = 1;
+
+    /** 
+     * The size of the page shown on screen
+     */
+    page_size: number = 10;
+
+    /** 
      * The list of bookings retrieved from the backend service
      */
     paginated_bookings: any[] = [];
@@ -38,17 +50,7 @@ export class AdminBookingsComponent {
     token: any;
 
     /** 
-     * The page number of the bookings
-     */
-    page: number = 1;
-
-    /** 
-     * The list of bookings retrieved from the backend service
-     */
-    page_size: number = 10;
-
-    /** 
-     * The list of bookings retrieved from the backend service
+     * The total number of pages of bookings
      */
     total_pages: number = 1;
 
@@ -59,7 +61,7 @@ export class AdminBookingsComponent {
     constructor(private webService: WebService) {}
 
     /**
-     * This is called after the component is initialized and fetches the list of sessions
+     * This is called after the component is initialized and fetches the list of bookings
      */
     ngOnInit() {
         this.token = sessionStorage.getItem('token');
@@ -108,6 +110,20 @@ export class AdminBookingsComponent {
     }
 
     /**
+     * Sets the page number to the next page
+     */
+    nextPage() {
+        if (this.page < this.total_pages) this.setPage(this.page + 1);
+    }
+
+    /**
+     * Sets the page number to the previous page
+     */
+    prevPage() {
+        if (this.page > 1) this.setPage(this.page - 1);
+    }
+
+    /**
      * Sets the page number and gets details for bookings on the page
      * @param page The page number to show bookings for
      */
@@ -119,19 +135,5 @@ export class AdminBookingsComponent {
         for (let booking of this.paginated_bookings) {
             this.getDetails(booking);
         }
-    }
-
-    /**
-     * Sets the page number to the previous page
-     */
-    prevPage() {
-        if (this.page > 1) this.setPage(this.page - 1);
-    }
-
-    /**
-     * Sets the page number to the next page
-     */
-    nextPage() {
-        if (this.page < this.total_pages) this.setPage(this.page + 1);
     }
 }

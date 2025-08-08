@@ -32,12 +32,12 @@ export class LoginComponent {
     /**
      * Constructor to inject the FormBuilder, WebService and Router
      * @param formBuilder The FormBuilder service to create and manage the forms
-     * @param webService  The WebService for accessing the endpoints of the Marshal Portal API
      * @param router The Router for navigation within the application
+     * @param webService  The WebService for accessing the endpoints of the Marshal Portal API
      */
     constructor(private formBuilder: FormBuilder,
-                private webService: WebService,
-                private router: Router) { }
+                private router: Router,
+                private webService: WebService) { }
 
     /**
      * This is called after the component is initialized, and it sets up the login form
@@ -51,17 +51,14 @@ export class LoginComponent {
     }
 
     /**
-     * Method for handling the login form submission by invoking the WebService
-     * On successful login user is routed to the boardgames component
+     * Checks if the form is incomplete by ckecking if it is either invalid or untouched
+     * @returns A boolean indicating if the form is incomplete
      */
-    onSubmit() {
-        this.webService.login(this.loginForm.value)
-            .subscribe( (response) => {
-                sessionStorage['token'] = response.token;
-                this.loginForm.reset();
-                this.router.navigate(['/']);
-            }
-        );
+    isIncomplete() {
+        return this.isInvalid('email') ||
+               this.isInvalid('password') ||
+               this.isUntouched('email') ||
+               this.isUntouched('password');
     }
 
     /**
@@ -84,13 +81,19 @@ export class LoginComponent {
     }
 
     /**
-     * Checks if the form is incomplete by ckecking if it is either invalid or untouched
-     * @returns A boolean indicating if the form is incomplete
+     * Method for handling the login form submission by invoking the WebService
+     * On successful login user is routed to the boardgames component
      */
-    isIncomplete() {
-        return this.isInvalid('email') ||
-               this.isInvalid('password') ||
-               this.isUntouched('email') ||
-               this.isUntouched('password');
+    onSubmit() {
+        this.webService.login(this.loginForm.value).subscribe({
+            next: (response) => {
+                sessionStorage['token'] = response.token;
+                this.loginForm.reset();
+                this.router.navigate(['/']);
+            },
+            error: (err) => {
+                alert(err?.error?.message);
+            }
+        });
     }
 }

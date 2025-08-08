@@ -6,7 +6,7 @@ import { WebService } from './web.service';
 /**
  * The post context for the application
  * 
- * This is the code for the post context seen on the web app
+ * This is the code for the post context screen seen on the web app
  * 
  * The dependencies specified for the component are:
  * - ActivatedRoute, RouterModule
@@ -28,13 +28,14 @@ export class PostContextComponent {
     context: any;
 
     /**
-     * Constructor to inject the WebService
+     * Constructor to inject the and ActivatedRoute WebService
+     * @param route The Activated route for managing ids in url
      * @param webService The WebService for accessing the endpoints of the Marshal Portal API
      */
     constructor(private route: ActivatedRoute, private webService: WebService) {}
 
     /**
-     * This is called after the component is initialized and fetches the list of sessions
+     * This is called after the component is initialized and fetches the post context
      */
     ngOnInit() {
         this.webService.getPostContext(this.route.snapshot.paramMap.get('id')).subscribe({

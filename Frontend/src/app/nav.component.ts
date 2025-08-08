@@ -30,6 +30,14 @@ export class NavComponent {
     constructor(private authService: AuthService) {}
 
     /**
+     * Getter to determine if the current user has administrative privileges by invoking the AuthService
+     * @returns Boolean value of True if the user is an admin, false otherwise
+     */
+    get isAdmin(): boolean {
+        return this.authService.isAdmin();
+    }
+
+    /**
      * Getter to determine if the user is logged in invoking the AuthService
      * @returns Boolean value of True if the user is logged in, false otherwise
      */
@@ -42,13 +50,5 @@ export class NavComponent {
      */
     logout() {
         this.authService.logout();
-    }
-
-    /**
-     * Getter to determine if the current user has administrative privileges by invoking the AuthService
-     * @returns Boolean value of True if the user is an admin, false otherwise
-     */
-    get isAdmin(): boolean {
-        return this.authService.isAdmin();
     }
 }

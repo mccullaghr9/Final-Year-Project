@@ -25,24 +25,24 @@ import { WebService } from './web.service';
 })
 export class RegisterComponent {
     /**
-     * The register form component
-     */
-    registerForm: any;
-
-    /**
      * The error message string to be shown, should an error occur value will be set
      */
     errorMessage: string | null = null;
 
     /**
+     * The register form component
+     */
+    registerForm: any;
+
+    /**
      * Constructor to inject the FormBuilder, WebService and Router
      * @param formBuilder The FormBuilder service to create and manage the forms
-     * @param webService  The WebService for accessing the endpoints of the Marshal Portal API
      * @param router The Router for navigation within the application
+     * @param webService  The WebService for accessing the endpoints of the Marshal Portal API
      */
     constructor(private formBuilder: FormBuilder,
-                private webService: WebService,
-                private router: Router) { }
+                private router: Router,
+                private webService: WebService) { }
 
     /**
      * This is called after the component is initialized, and it sets up the register form.
@@ -54,22 +54,66 @@ export class RegisterComponent {
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required],
             admin: [false],
-
             // Non-admin required fields
             date_of_birth: [''],
             mobile: [''],
             emergency_forename: [''],
             emergency_surname: [''],
             emergency_mobile: [''],
-
             // Optional under-18 fields
             parent_forename: [''],
             parent_surname: ['']
         });
+        this.registerForm.get('admin')?.valueChanges.subscribe(() => this.updateValidators());
+        this.registerForm.get('date_of_birth')?.valueChanges.subscribe(() => this.updateValidators());
+    }
 
-        // React to changes
-    this.registerForm.get('admin')?.valueChanges.subscribe(() => this.updateValidators());
-    this.registerForm.get('date_of_birth')?.valueChanges.subscribe(() => this.updateValidators());
+    /**
+     * Checks if the form is incomplete
+     * @returns A boolean indicating if the form is incomplete
+     */
+    isIncomplete()  {
+        return this.registerForm.invalid;
+    }
+
+    /**
+     * Checks whether a form control is invalid and has been touched by the user
+     * @param control The name of the form control
+     * @returns A boolean indicating if the control is invalid
+     */
+    isInvalid(control: any) {
+        const field = this.registerForm.get(control);
+        return !!(field && field.invalid && (field.dirty || field.touched));
+    }
+
+    /**
+     * Returns true if user is under 16 on 17/08/2025
+     */
+    isUnder16OnCutoff() {
+        const dob = this.registerForm.get('date_of_birth')?.value;
+        if (!dob) return false;
+        const birthDate = new Date(dob);
+        const cutoffDate = new Date('2025-08-17');
+        const ageAtCutoff =
+            cutoffDate.getFullYear() - birthDate.getFullYear() -
+            (cutoffDate.getMonth() < birthDate.getMonth() ||
+            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())? 1 : 0);
+        return ageAtCutoff < 16;
+    }
+
+    /**
+     * Returns true if user is under 18 on 17/08/2025
+     */
+    isUnder18OnCutoff() {
+        const dob = this.registerForm.get('date_of_birth')?.value;
+        if (!dob) return false;
+        const birthDate = new Date(dob);
+        const cutoffDate = new Date('2025-08-17');
+        const ageAtCutoff =
+            cutoffDate.getFullYear() - birthDate.getFullYear() -
+            (cutoffDate.getMonth() < birthDate.getMonth() ||
+            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())? 1 : 0);
+        return ageAtCutoff < 18;
     }
 
     /**
@@ -100,7 +144,6 @@ export class RegisterComponent {
     updateValidators() {
         const isAdmin = this.registerForm.get('admin')?.value;
         const under18 = this.isUnder18OnCutoff();
-
         // Non-admin required fields
         const nonAdminFields = [
         'date_of_birth',
@@ -109,7 +152,6 @@ export class RegisterComponent {
         'emergency_surname',
         'emergency_mobile'
         ];
-
         nonAdminFields.forEach(field => {
             const control = this.registerForm.get(field);
             if (!isAdmin) {
@@ -120,8 +162,6 @@ export class RegisterComponent {
             }
             control?.updateValueAndValidity();
         });
-
-        // Under-18 required fields
         ['parent_forename', 'parent_surname'].forEach(field => {
             const control = this.registerForm.get(field);
             if (!isAdmin && under18) {
@@ -132,61 +172,5 @@ export class RegisterComponent {
             }
             control?.updateValueAndValidity();
         });
-    }
-
-    /**
-     * Returns true if user is under 18 on 17/08/2025
-     */
-    isUnder18OnCutoff() {
-        const dob = this.registerForm.get('date_of_birth')?.value;
-        if (!dob) return false;
-
-        const birthDate = new Date(dob);
-        const cutoffDate = new Date('2025-08-17');
-
-        const ageAtCutoff =
-            cutoffDate.getFullYear() - birthDate.getFullYear() -
-            (cutoffDate.getMonth() < birthDate.getMonth() ||
-            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())
-                ? 1 : 0);
-
-        return ageAtCutoff < 18;
-    }
-
-        /**
-     * Returns true if user is under 16 on 17/08/2025
-     */
-    isUnder16OnCutoff() {
-        const dob = this.registerForm.get('date_of_birth')?.value;
-        if (!dob) return false;
-
-        const birthDate = new Date(dob);
-        const cutoffDate = new Date('2025-08-17');
-
-        const ageAtCutoff =
-            cutoffDate.getFullYear() - birthDate.getFullYear() -
-            (cutoffDate.getMonth() < birthDate.getMonth() ||
-            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())
-                ? 1 : 0);
-
-        return ageAtCutoff < 16;
-    }
-
-    /**
-     * Checks whether a form control is invalid and has been touched by the user
-     * @param control The name of the form control
-     * @returns A boolean indicating if the control is invalid
-     */
-    isInvalid(control: any) {
-        const field = this.registerForm.get(control);
-        return !!(field && field.invalid && (field.dirty || field.touched));
-    }
-
-    /**
-     * Checks if the form is incomplete
-     * @returns A boolean indicating if the form is incomplete
-     */
-    isIncomplete()  {
-        return this.registerForm.invalid;
     }
 }

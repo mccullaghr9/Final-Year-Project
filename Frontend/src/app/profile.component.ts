@@ -26,14 +26,14 @@ import { WebService } from './web.service';
 })
 export class ProfileComponent {
     /**
-     * Holds the current user's profile information
-     */
-    user: any = null;
-
-    /**
      * Holds the original user's profile information
      */
     original_user: any = null;
+
+    /**
+     * Holds the string for the new password
+     */
+    password: string = '';
 
     /**
      * Holds the current token
@@ -41,35 +41,33 @@ export class ProfileComponent {
     token: string = '';
 
     /**
+     * Holds the current user's profile information
+     */
+    user: any = null;
+
+    /**
      * Holds the current user_id
      */
     user_id: string = '';  
 
     /**
-     * Holds the string for the new password
-     */
-    password: string = ''; 
-
-    /**
      * Constructor to inject required services
-     * @param authService The service to manage session and token
-     * @param webService  The service to make API requests
+     * @param authService The AuthService for managing user sessions
+     * @param webService  The WebService for accessing the endpoints of the Marshal Portal API
      */
     constructor(public authService: AuthService, public router: Router, public webService: WebService) {}
 
     /**
-     * Lifecycle hook that runs after component initialization
-     * Fetches the user's profile from the backend
+     * This is called after the component is initialized, and it fetches the 
+     * user's profile from the backend
      */
     ngOnInit() {
         if (!this.authService.isLoggedIn()) {
             this.router.navigate(['/login']);
             return;
         }
-
         this.user_id = this.authService.getUserId() || '';
         this.token = sessionStorage.getItem('token') || '';
-
         if (this.user_id && this.token) {
             this.webService.getUser(this.user_id, this.token).subscribe({
                 next: (data) => {
@@ -90,6 +88,22 @@ export class ProfileComponent {
     }
 
     /**
+     * Checks if the user is under 18 by cutoff date
+     * @param dob Date of birth in string format YYYY-MM-DD
+     * @returns True if user is under 18 years old
+     */
+    isUserUnder18(dob: string) {
+        if (!dob) return false;
+        const birthDate = new Date(dob);
+        const cutoffDate = new Date('2025-08-17');
+        const ageAtCutoff =
+            cutoffDate.getFullYear() - birthDate.getFullYear() -
+            (cutoffDate.getMonth() < birthDate.getMonth() ||
+            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())? 1 : 0);
+        return ageAtCutoff < 18;
+    }
+
+    /**
      * Determines if the user has updated any details
      * @returns True if changes made, false otherwise
      */
@@ -102,40 +116,17 @@ export class ProfileComponent {
     }
 
     /**
-     * Checks if the user is under 18 by cutoff date
-     * @param dob Date of birth in string format (e.g. YYYY-MM-DD)
-     * @returns True if user is under 18 years old
-     */
-    isUserUnder18(dob: string) {
-        if (!dob) return false;
-
-        const birthDate = new Date(dob);
-        const cutoffDate = new Date('2025-08-17');
-
-        const ageAtCutoff =
-            cutoffDate.getFullYear() - birthDate.getFullYear() -
-            (cutoffDate.getMonth() < birthDate.getMonth() ||
-            (cutoffDate.getMonth() === birthDate.getMonth() && cutoffDate.getDate() < birthDate.getDate())
-                ? 1 : 0);
-
-        return ageAtCutoff < 18;
-    }
-
-    /**
-     * Save updated profile using WebService
+     * Saves updated profile by invoking the WebService
     */
     onSubmit() {
         if (!this.user) return;
-
         const updated_user = { ...this.user };
-
         if (this.password.trim()) {
             updated_user.password = this.password.trim();
         } 
         else {
             delete updated_user.password;
         }
-
         this.webService.editUser(this.user_id, updated_user, this.token).subscribe({
             next: () => {
                 alert('Profile updated successfully!');

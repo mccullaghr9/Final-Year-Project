@@ -21,9 +21,9 @@ import { WebService } from './web.service';
   })
 export class UsersComponent {
     /** 
-     * The list of users retrieved from the backend service
+     * The current page number for pagination, originally set to 1
      */
-    user_list: any;
+    page: number = 1;
 
     /** 
      * The authentication token used for API requests
@@ -36,9 +36,9 @@ export class UsersComponent {
     total_count: number = 0;
 
     /** 
-     * The current page number for pagination, originally set to 1
+     * The list of users retrieved from the backend service
      */
-    page: number = 1;
+    user_list: any;
 
     /**
      * Constructor to inject the WebService
@@ -58,31 +58,6 @@ export class UsersComponent {
     }
 
     /**
-     * Navigates to the previous page of users and decreases the stored page number by 1
-     * if page number is greater than 1
-     */
-    previousPage() {
-        if (this.page > 1) {
-            this.page--;
-            sessionStorage['userpage'] = this.page;
-            this.fetchUsers();
-        }
-    }
-
-    /**
-     * Navigates to the next page of users and increases the stored page number by 1
-     * if page number is less than the value of the last page
-     */
-    nextPage() {
-        const lastPage = this.webService.getLastPageNumber(this.total_count);
-        if (this.page < lastPage) {
-            this.page++;
-            sessionStorage['userpage'] = this.page;
-            this.fetchUsers();
-        }
-    }
-
-    /**
      * Fetches the list of users for the current page by invoking the WebService
      */
     fetchUsers() {
@@ -99,7 +74,20 @@ export class UsersComponent {
     }
 
     /**
-     * Delete user by ID
+     * Navigates to the next page of users and increases the stored page number by 1
+     * if page number is less than the value of the last page
+     */
+    nextPage() {
+        const lastPage = this.webService.getLastPageNumber(this.total_count);
+        if (this.page < lastPage) {
+            this.page++;
+            sessionStorage['userpage'] = this.page;
+            this.fetchUsers();
+        }
+    }
+
+    /**
+     * Delete user by ID by invoking the webService
      * @param user_id The ID of the user to delete
      */
     onSubmit(user_id: string) {
@@ -117,5 +105,17 @@ export class UsersComponent {
                 alert('Failed to delete user.');
             }
         });
+    }
+
+    /**
+     * Navigates to the previous page of users and decreases the stored page number by 1
+     * if page number is greater than 1
+     */
+    previousPage() {
+        if (this.page > 1) {
+            this.page--;
+            sessionStorage['userpage'] = this.page;
+            this.fetchUsers();
+        }
     }
 }

@@ -11,7 +11,42 @@ import { WebService } from './web.service';
     providedIn: 'root'
 })
 export class AuthService {
+    /**
+     * Constructor to inject the WebService and Router
+     * @param router The Router for navigation within the application
+     * @param webService The WebService for accessing the endpoints of the Marshal Portal API
+     */
     constructor(private router: Router, private webService: WebService) {}
+
+    /**
+     * Gets the current user ID from the token
+     */
+    getUserId(): string | null {
+        const token = sessionStorage.getItem('token');
+        if (!token) return null;
+        try {
+            const decoded: any = jwtDecode(token);
+            return decoded.user_id || null;
+        } catch (err) {
+            console.error("Invalid token:", err);
+            return null;
+        }
+    }
+
+    /**
+     * Checks if the current user is an admin
+     */
+    isAdmin(): boolean {
+        const token = sessionStorage.getItem('token');
+        if (!token) return false;
+        try {
+            const decoded: any = jwtDecode(token);
+            return !!decoded.admin;
+        } catch (err) {
+            console.error("Invalid token:", err);
+            return false;
+        }
+    }
 
     /**
      * Checks if a user is logged in
@@ -42,52 +77,5 @@ export class AuthService {
         } else {
             this.router.navigate(['/']);
         }
-    }
-
-    /**
-     * Checks if the current user is an admin
-     */
-    isAdmin(): boolean {
-        const token = sessionStorage.getItem('token');
-        if (!token) return false;
-        try {
-            const decoded: any = jwtDecode(token);
-            return !!decoded.admin;
-        } catch (err) {
-            console.error("Invalid token:", err);
-            return false;
-        }
-    }
-
-    /**
-     * Gets the current user ID from the token
-     */
-    getUserId(): string | null {
-        const token = sessionStorage.getItem('token');
-        if (!token) return null;
-        try {
-            const decoded: any = jwtDecode(token);
-            return decoded.user_id || null;
-        } catch (err) {
-            console.error("Invalid token:", err);
-            return null;
-        }
-    }
-
-    /**
-     * Checks whether the current user matches the given user ID
-     * @param userId - The user_id to compare to the logged-in user
-     */
-    isCurrentUser(userId: string): boolean {
-        const currentUserId = this.getUserId();
-        return currentUserId === userId;
-    }
-
-    /**
-     * Checks whether the current user is owner of the booking
-     * Use this in combination with backend verification
-     */
-    isBookingOwner(bookingUserId: string): boolean {
-        return this.isCurrentUser(bookingUserId);
     }
 }

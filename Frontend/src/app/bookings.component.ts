@@ -32,6 +32,11 @@ export class BookingsComponent {
     bookings_list: any[] = [];
 
     /** 
+     * The id of the booking being edited
+     */
+    edit_id: any;
+
+    /** 
      * The list of posts retrieved from the backend service
      */
     posts_list: any[] = [];
@@ -46,58 +51,22 @@ export class BookingsComponent {
      */
     user_id: any;
 
-    /** 
-     * The id of the booking being edited
-     */
-    edit_id: any;
-
     /**
-     * Constructor to inject the WebService
+     * Constructor to inject the AuthService and WebService
+     * @param authService The AuthService for managing user sessions
      * @param webService The WebService for accessing the endpoints of the Marshal Portal API
      */
     constructor(private authService: AuthService, private webService: WebService) {}
 
     /**
-     * This is called after the component is initialized and fetches the list of sessions
+     * This is called after the component is initialized and fetches the list of bookings 
+     * belonging to a user
      */
     ngOnInit() {
         this.token = sessionStorage.getItem('token');
         this.user_id = this.authService.getUserId();
         this.fetchBookings();
         this.fetchPosts();
-    }
-
-    /**
-     * Checks in a booking by its ID
-     * @param booking_id The ID of the booking to check-in
-     */
-    checkIn(booking: any) {
-        if (!booking._id || !this.token) return;
-
-        this.webService.checkInBooking(booking._id, this.token).subscribe({
-            next: (response) => {
-                booking.status = 'checked-in';
-            },
-            error: (err) => {
-                console.error('Error during check-in', err);
-                alert('Failed to check in. Please try again.');
-            }
-        });
-    }
-
-    /**
-     * Deletes a booking by its ID
-     * @param booking_id The ID of the booking to delete
-     */
-    deleteBooking(booking_id: string) {
-        if (!this.token) return;
-
-        if (!confirm('Are you sure you want to delete this session?')) return;
-
-        this.webService.deleteBooking(booking_id, this.token).subscribe({
-            next: () => this.ngOnInit(),
-            error: (err) => alert(err.error?.error || 'Error deleting session')
-        });
     }
 
     /**
@@ -112,22 +81,42 @@ export class BookingsComponent {
     }
 
     /**
-     * Enters edit mode
-     * @param booking The details of the booking to be edited
+     * Checks in a booking by its ID by invoking the WebService
+     * @param booking_id The ID of the booking to check-in
      */
-    enterEditMode(booking: any) {
-        booking.original_post_id = booking.post_id;
-        this.edit_id = booking._id;
+    checkIn(booking: any) {
+        if (!booking._id || !this.token) return;
+        this.webService.checkInBooking(booking._id, this.token).subscribe({
+            next: (response) => {
+                booking.status = 'checked-in';
+            },
+            error: (err) => {
+                console.error('Error during check-in', err);
+                alert('Failed to check in. Please try again.');
+            }
+        });
     }
 
     /**
-     * Edits booking
+     * Deletes a booking by its ID by invoking the WebService
+     * @param booking_id The ID of the booking to delete
+     */
+    deleteBooking(booking_id: string) {
+        if (!this.token) return;
+        if (!confirm('Are you sure you want to delete this session?')) return;
+        this.webService.deleteBooking(booking_id, this.token).subscribe({
+            next: () => this.ngOnInit(),
+            error: (err) => alert(err.error?.error || 'Error deleting session')
+        });
+    }
+
+    /**
+     * Edits booking by invoking the webService
      * @param booking_id The booking_id of the booking to be edited
      */
     editBooking(booking_id: string) {
         const booking = this.bookings_list.find(b => b._id === booking_id);
         if (!booking || !this.token) return;
-
         this.webService.editBooking(booking._id, booking.post_id, this.token).subscribe({
             next: () => {
                 alert("Booking updated successfully.");
@@ -141,6 +130,14 @@ export class BookingsComponent {
         });
     }
 
+    /**
+     * Enters edit mode
+     * @param booking The details of the booking to be edited
+     */
+    enterEditMode(booking: any) {
+        booking.original_post_id = booking.post_id;
+        this.edit_id = booking._id;
+    }
 
     /**
      * Fetches the list of bookings by invoking the WebService
@@ -157,24 +154,6 @@ export class BookingsComponent {
             },
             error: (err) => {
                 console.error("Error fetching sessions", err);
-            }
-        });
-    }
-
-    /**
-     * Fetches the session details for the booking by invoking the WebService
-     * @param booking The booking that session details are being fetched for
-     */
-    fetchSession(booking: any) {
-        this.webService.getSession(booking.session_id, this.token).subscribe({
-            next: (session) => {
-                booking.session_date = new Date(session.start_time);
-                booking.start_time = new Date(session.start_time);
-                booking.end_time = new Date(session.end_time);
-                this.sortBookingsByDate();
-            },
-            error: (err) => {
-                console.error('Error fetching session', err);
             }
         });
     }
@@ -204,6 +183,24 @@ export class BookingsComponent {
             },
             error: (err) => {
                 console.error('Error fetching post', err);
+            }
+        });
+    }
+
+    /**
+     * Fetches the session details for the booking by invoking the WebService
+     * @param booking The booking that session details are being fetched for
+     */
+    fetchSession(booking: any) {
+        this.webService.getSession(booking.session_id, this.token).subscribe({
+            next: (session) => {
+                booking.session_date = new Date(session.start_time);
+                booking.start_time = new Date(session.start_time);
+                booking.end_time = new Date(session.end_time);
+                this.sortBookingsByDate();
+            },
+            error: (err) => {
+                console.error('Error fetching session', err);
             }
         });
     }

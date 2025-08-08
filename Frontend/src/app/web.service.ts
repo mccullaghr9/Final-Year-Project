@@ -20,9 +20,7 @@ export class WebService {
 
     /**
     * Constructor for  an instance of the WebService.
-    * 
     * Initializes the HTTP client for making API calls to the Marshal Portal API.
-    * 
     * @param http The HttpClient instance used for HTTP communication with the backend API.
     */
     constructor(private http:HttpClient) { }
@@ -35,14 +33,11 @@ export class WebService {
      */
     addBooking(booking: any, token: any) {
         let addData = new FormData();
-
         addData.append("session_id", booking.session_id);
         addData.append("post_id", booking.post_id);
-
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.post<any>(
             this.baseUrl + '/bookings', addData, { headers }
         );
@@ -56,16 +51,13 @@ export class WebService {
      */
     addSession(session: any, token: any) {
         let addData = new FormData();
-
         addData.append("type", session.type);
         addData.append("date", session.date);
         addData.append("start_time", session.start_time);
         addData.append("end_time", session.end_time);
-
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.post<any>(
             this.baseUrl + '/sessions', addData, { headers }
         );
@@ -81,7 +73,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.put<any>(
             this.baseUrl + '/bookings/' + booking_id + '/checkin', {}, { headers }
         );
@@ -96,7 +87,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.delete<any>(
             this.baseUrl + '/bookings/' + booking_id, { headers }
         );
@@ -111,7 +101,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.delete<any>(
             this.baseUrl + '/sessions/' + session_id, { headers }
         );
@@ -127,7 +116,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.delete<any>(
             this.baseUrl + '/users/' + user_id, { headers }
         );
@@ -142,13 +130,10 @@ export class WebService {
      */
     editBooking(booking_id: any, post_id: any, token: any) {
         let editData = new FormData();
-
         editData.append("post_id", post_id);
-
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.put<any>(
             this.baseUrl + '/bookings/' + booking_id, editData, { headers }
         );
@@ -164,14 +149,11 @@ export class WebService {
      */
     editSession(session_id: any, start_time: any, end_time: any, token: any) {
         let editData = new FormData();
-
         if (start_time) editData.append("start_time", start_time);
         if (end_time) editData.append("end_time", end_time);
-
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.put<any>(
             this.baseUrl + '/sessions/' + session_id, editData, { headers }
         );
@@ -186,16 +168,13 @@ export class WebService {
      */
     editUser(user_id: any, user: any, token: any) {
         let editData = new FormData();
-
         // Append allowed fields only if they exist and are not empty
         const allowedFields = ['forename', 'surname', 'email', 'mobile', 'password'];
-
         for (let field of allowedFields) {
             if (user[field] && user[field].trim() !== '') {
                 editData.append(field, user[field]);
             }
         }
-
         // Handle nested emergency contact fields
         if (user.emergency_contact) {
             if (user.emergency_contact.emergency_forename && user.emergency_contact.emergency_forename.trim() !== '') {
@@ -208,11 +187,9 @@ export class WebService {
                 editData.append('emergency_mobile', user.emergency_contact.emergency_mobile);
             }
         }
-
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.put<any>(
             this.baseUrl + '/users/' + user_id, editData, { headers }
         );
@@ -228,7 +205,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/bookings/' + booking_id, { headers }
         );
@@ -244,7 +220,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/coverage/'+ session_id, { headers }
         );
@@ -259,7 +234,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/bookings', { headers }
         );
@@ -275,7 +249,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/bookings/user/' + user_id, { headers }
         );
@@ -291,7 +264,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/coverage/checkedin/'+ session_id, { headers }
         );
@@ -316,7 +288,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/posts/'+ post_id, { headers }
         );
@@ -342,7 +313,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/posts', { headers }
         );
@@ -358,14 +328,13 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/sectors/'+ sector_id + '/posts', { headers }
         );
     }
 
     /**
-     * Retrieve details a sector
+     * Retrieve details for a sector
      * @param token The JWT token for authentication
      * @param sector_id The sector_id to fetch
      * @returns An Observable for the sector
@@ -374,7 +343,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/sectors/' + sector_id, { headers }
         );
@@ -390,7 +358,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/posts/'+ post_id +'/sector', { headers }
         );
@@ -405,7 +372,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/sectors', { headers }
         );
@@ -421,7 +387,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/sessions/' + session_id, { headers }
         );
@@ -436,7 +401,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/sessions', { headers }
         );
@@ -450,7 +414,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token || ''
         });
-
         return this.http.get<any>(this.baseUrl + '/users/' + user_id, { headers });
     }
 
@@ -464,7 +427,6 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         return this.http.get<any>(
             this.baseUrl + '/users?pn=' + page + '&ps=' + this.pageSize, { headers }
         );
@@ -494,9 +456,7 @@ export class WebService {
         const headers = new HttpHeaders({
             'x-access-token': token
         });
-
         sessionStorage['userpage'] = 1;
-
         return this.http.get<any>(
             this.baseUrl + '/logout', { headers } 
         );
@@ -509,14 +469,12 @@ export class WebService {
      */
     register(user: any): Observable<any> {
         let registerData = new FormData();
-
         // Required fields for all users
         registerData.append("forename", user.forename);
         registerData.append("surname", user.surname);
         registerData.append("email", user.email);
         registerData.append("password", user.password);
         registerData.append("admin", user.admin ? "true" : "false");
-
         // Non-admin required fields
         if (!user.admin) {
             registerData.append("date_of_birth", user.date_of_birth);
@@ -524,14 +482,12 @@ export class WebService {
             registerData.append("emergency_forename", user.emergency_forename);
             registerData.append("emergency_surname", user.emergency_surname);
             registerData.append("emergency_mobile", user.emergency_mobile);
-
             // Under-18 required fields
             if (user.parent_forename && user.parent_surname) {
                 registerData.append("parent_forename", user.parent_forename || "");
                 registerData.append("parent_surname", user.parent_surname || "");
             }
         }
-
         return this.http.post<any>(this.baseUrl + '/register', registerData);
     }
 }
