@@ -16,6 +16,7 @@ sessions = globals.db.sessions
 posts = globals.db.posts
 
 
+# Allows a user to create a booking based on post_id and session_id
 @bookings_bp.route("/marshalportal/bookings", methods=["POST"])
 @logged_in_required
 def add_booking():

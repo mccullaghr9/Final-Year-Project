@@ -14,6 +14,7 @@ bookings = globals.db.bookings
 posts = globals.db.posts
 
 
+# Provides a report of expected coverage for a specified session
 @coverage_bp.route("/marshalportal/coverage/<string:session_id>", methods=["GET"])
 @logged_in_required
 def get_session_coverage(session_id):
@@ -82,6 +83,7 @@ def get_session_coverage(session_id):
     return make_response(jsonify(result), 200)
 
 
+# Provides a report of checked in coverage for a specified session
 @coverage_bp.route("/marshalportal/coverage/checkedin/<string:session_id>", methods=["GET"])
 @logged_in_required
 @admin_required

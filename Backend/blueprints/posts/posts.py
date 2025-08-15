@@ -33,7 +33,6 @@ def show_one_post(post_id):
 
 # Provides context for marshal post
 @posts_bp.route("/marshalportal/posts/<string:post_id>/context", methods=["GET"])
-#@logged_in_required
 def show_post_context(post_id):
     # Maximum sequence value around circuit
     MAX_SEQUENCE = 267
@@ -89,6 +88,7 @@ def show_post_context(post_id):
     # Return contextual values
     return make_response(jsonify({"context": post_names}), 200)
 
+
 # Provides a list of all posts
 @posts_bp.route("/marshalportal/posts", methods=["GET"])
 @logged_in_required
@@ -101,6 +101,7 @@ def show_posts():
         posts_list.append(post)
     
     return make_response(jsonify({"posts": posts_list}), 200)
+
 
 # Provides a list of all posts for a specific sector
 @posts_bp.route("/marshalportal/sectors/<string:sector_id>/posts", methods=["GET"])
