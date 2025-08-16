@@ -120,6 +120,21 @@ export class ProfileComponent {
     */
     onSubmit() {
         if (!this.user) return;
+        if (!this.user.forename?.trim() || !this.user.surname?.trim() || !this.user.email?.trim()) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        if (this.user.emergency_contact) {
+            if (!this.user.mobile?.trim()) {
+                alert('Please fill in your mobile number.');
+                return;
+            }
+            const ec = this.user.emergency_contact;
+            if (!ec.emergency_forename?.trim() || !ec.emergency_surname?.trim() || !ec.emergency_mobile?.trim()) {
+                alert('Please fill in all required emergency contact fields.');
+                return;
+            }
+        }
         const updated_user = { ...this.user };
         if (this.password.trim()) {
             updated_user.password = this.password.trim();

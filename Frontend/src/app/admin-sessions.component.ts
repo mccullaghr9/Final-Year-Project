@@ -146,10 +146,24 @@ export class AdminSessionsComponent {
     fetchSessions() {
         this.token = sessionStorage.getItem('token'); 
         this.webService.getSessions(this.token).subscribe({
-            next: (response) => {this.session_list = Array.isArray(response.sessions) ? response.sessions : []},
+            next: (response) => {
+                this.session_list = Array.isArray(response.sessions) ? response.sessions : [];
+                this.sortByDate();
+            },
             error: (err) => {
                 console.error("Error fetching sessions", err);
             }
+        });
+    }
+
+    /**
+     * Sort the list of sessions by date
+     */
+    sortByDate() {
+        this.session_list.sort((a: any, b: any) => {
+            const aDate = a.start_time ? new Date(a.start_time).getTime() : 0;
+            const bDate = b.start_time ? new Date(b.start_time).getTime() : 0;
+            return aDate - bDate;
         });
     }
 }

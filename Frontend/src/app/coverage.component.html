@@ -1,7 +1,7 @@
 <div class="container mt-5" *ngIf="sessions_list.length > 0; else noSessions">
     <div class="card">
         <div class="card-header">
-            <h5>{{ currentSession.start_time | date: 'fullDate' }}</h5>
+            <h5>{{currentSession.type}} - {{ currentSession.start_time | date: 'fullDate' }}</h5>
         </div>
 
         <div class="card-body">
